@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <h1 class="nombre-sitio">Tienda de <span>Muebles</span></h1>
+  </header>
+
+  <div class="contenedor-navegacion">
+    <nav class="nav-principal contenedor">
+      <a href="index.html" class="enlace">Inicio</a>
+      <a href="nosotros.html" class="enlace">Nosotros</a>
+      <a href="tienda.html" class="enlace">Tienda</a>
+      <a href="blog.html" class="enlace">Blog</a>
+      <a href="galeria.html" class="enlace">Galería</a>
+      <a href="contacto.html" class="enlace">Contacto</a>
+    </nav>
+  </div>
+
+
+
+  <main class="contenido-principal contenedor">
+    <h2 class="text-center">Contacto</h2>
+
+    <form class="formulario">
+      <fieldset>
+        <legend>Tus datos</legend>
+        <div class="campo">
+          <label for="nombre">Nombre: </label>
+          <input type="text" id="nombre" placeholder="Ingrese su nombre" class="input">
+        </div>
+
+        <div class="campo">
+          <label for="asunto">Asunto: </label>
+          <input type="text" id="asunto" placeholder="Tu asunto" class="input">
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono: </label>
+          <input type="tel" name="telefono" id="telefono" placeholder="Tu telefono" class="input">
+        </div>
+
+        <div class="campo">
+          <label for="email">Email: </label>
+          <input type="email" name="email" id="eamil" placeholder="Tu email" class="input">
+        </div>
+
+        <div class="campo">
+          <label for="fecha">Fecha: </label>
+          <input type="date" name="fecha" id="fecha" class="input">
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje: </label>
+          <textarea name="mensaje" id="mensaje" rows="10" cols="20" class="input"></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>País</legend>
+
+        <div class="campo">
+          <label for="pais">País</label>
+          <select name="pais" id="pais">
+            <option value="" selected disabled>---SELECIONE---</option>
+            <option value="MX">México</option>
+            <option value="PE">Perú</option>
+            <option value="AR">Argentina</option>
+            <option value="ES">España</option>
+            <option value="CL">Chile</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Información Extra</legend>
+        
+        <div class="campo">
+          <label for="cliente">Cliente: </label>
+          <input type="radio" id="cliente" name="cliente" value="cliente">
+        </div>
+
+        <div class="campo">
+          <label for="proveedor">Proveedor: </label>
+          <input type="radio" name="proveedor" id="proveedor" value="proveedor">
+        </div>
+        
+        <div class="campo">
+          <label for="categoria">Categoría de Interés</label>
+          <input list="categorias" name="categorias">
+          <datalist id="categorias">
+            <option value="Cocina">
+            <option value="Exterior">
+            <option value="Recamaras">
+            <option value="Oficina">
+            <option value="Televisión">
+          </datalist>
+        </div>
+
+      </fieldset>
+
+      <input type="submit" class="btn" value="Enviar Formulario">
+    </form>
+
+  </main>
+
+  <footer class="contenedor site-footer">
+    <div class="grid-footer contenedor">
+      <div>
+        <h3>Categorías</h3>
+
+        <nav class="navegacion">
+          <a href="#">Cocina</a>
+          <a href="#">Oficiona</a>
+          <a href="#">Jardín</a>
+          <a href="#">Cochera</a>
+          <a href="#">Dormitorio</a>
+        </nav>
+      </div>
+
+      <div>
+        <h3>Sobre Nosotros</h3>
+
+        <nav class="navegacion">
+          <a href="#">Nuestra historia</a>
+          <a href="#">Misión, Visión y Valores</a>
+          <a href="#">Carreras</a>
+          <a href="#">Política de Privacidad</a>
+          <a href="#">Términos de Servicio</a>
+        </nav>
+      </div>
+
+      <div>
+        <h3>Soporte</h3>
+
+        <nav class="navegacion">
+          <a href="#">Preguntas Frecuentes</a>
+          <a href="#">Ayuda en Línea</a>
+          <a href="#">Confianza y Seguridad</a>
+        </nav>
+      </div>
+    </div>
+    <p class="copyright">&copy;Todos los derechos reservados, TiendasMuebles</p>
+  </footer>
+</body>
+
+</html>
