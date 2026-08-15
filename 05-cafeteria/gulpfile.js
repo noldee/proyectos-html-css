@@ -53,9 +53,12 @@ function dev() {
   watch("src/img/**/*", imagenes);
 }
 
+const build = series(imagenes, versionWebp, versionAvif, css);
+
 exports.css = css;
 exports.dev = dev;
 exports.imagenes = imagenes;
 exports.versionWebp = versionWebp;
 exports.versionAvif = versionAvif;
+exports.build = build;
 exports.default = series(imagenes, versionWebp, versionAvif, css, dev);
