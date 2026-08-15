@@ -1,10 +1,11 @@
 {
-  "name": "cafeteria",
+  "name": "Delivery App",
   "version": "1.0.0",
   "description": "Delivery App, BEM, SASS, Gulp, CSS Grid",
   "main": "index.js",
   "scripts": {
-    "dev": "gulp"
+    "dev": "gulp",
+    "build": "gulp build"
   },
   "author": "Juan De la torre @codigoconjuan",
   "license": "ISC",
