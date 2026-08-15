@@ -1,4 +1,4 @@
-const { src, dest, watch, series } = require("gulp");
+const { src, dest, watch, series, parallel } = require("gulp");
 
 // CSS y SASS
 const sass = require("gulp-sass")(require("sass"));
@@ -7,55 +7,85 @@ const autoprefixer = require("autoprefixer");
 const sourcemaps = require("gulp-sourcemaps");
 const cssnano = require("cssnano");
 
-// Imagenes
+// Imágenes
 const imagemin = require("gulp-imagemin");
 const webp = require("gulp-webp");
 const avif = require("gulp-avif");
 
-function css(done) {
-  src("src/scss/app.scss")
-    .pipe(sourcemaps.init())
-    .pipe(sass())
-    .pipe(postcss([autoprefixer(), cssnano()]))
-    .pipe(sourcemaps.write("."))
-    .pipe(dest("build/css"));
-
-  done();
-}
-
-function imagenes() {
-  return src("src/img/**/*")
-    .pipe(imagemin({ optimizationLevel: 3 }))
-    .pipe(dest("build/img"));
-}
-
-function versionWebp() {
-  const opciones = {
-    quality: 50,
+// ================= CSS =================
+function css(outputDir = "build") {
+  return function processCss() {
+    return src("src/scss/app.scss")
+      .pipe(sourcemaps.init())
+      .pipe(sass())
+      .pipe(postcss([autoprefixer(), cssnano()]))
+      .pipe(sourcemaps.write("."))
+      .pipe(dest(`${outputDir}/css`));
   };
-  return src("src/img/**/*.{png,jpg}")
-    .pipe(webp(opciones))
-    .pipe(dest("build/img"));
-}
-function versionAvif() {
-  const opciones = {
-    quality: 50,
-  };
-  return src("src/img/**/*.{png,jpg}")
-    .pipe(avif(opciones))
-    .pipe(dest("build/img"));
 }
 
+// ================= IMÁGENES =================
+function imagenes(outputDir = "build") {
+  return function processImagenes() {
+    return src("src/img/**/*")
+      .pipe(imagemin({ optimizationLevel: 3 }))
+      .pipe(dest(`${outputDir}/img`));
+  };
+}
+
+function versionWebp(outputDir = "build") {
+  return function processWebp() {
+    return src("src/img/**/*.{png,jpg}")
+      .pipe(webp({ quality: 50 }))
+      .pipe(dest(`${outputDir}/img`));
+  };
+}
+
+function versionAvif(outputDir = "build") {
+  return function processAvif() {
+    return src("src/img/**/*.{png,jpg,jpeg,PNG,JPG,JPEG}")
+      .pipe(avif({ quality: 50 }))
+      .pipe(dest(`${outputDir}/img`));
+  };
+}
+
+// ================= ARCHIVOS ESTÁTICOS =================
+function copiarHTML() {
+  return src("*.html").pipe(dest("dist"));
+}
+
+function copiarJS() {
+  return src("src/js/**/*.js", { allowEmpty: true }).pipe(dest("dist/js"));
+}
+
+// ================= WATCH =================
 function dev() {
-  watch("src/scss/**/*.scss", css);
-  watch("src/img/**/*", imagenes);
+  watch("src/scss/**/*.scss", css("build"));
+  watch("src/img/**/*", imagenes("build"));
 }
 
-const build = series(imagenes, versionWebp, versionAvif, css);
-exports.css = css;
+// Tarea Desarrollo -> build/
+const devTask = series(
+  imagenes("build"),
+  versionWebp("build"),
+  versionAvif("build"),
+  css("build"),
+  dev,
+);
+
+// Tarea Producción -> dist/
+const buildTask = series(
+  parallel(
+    imagenes("dist"),
+    versionWebp("dist"),
+    versionAvif("dist"),
+    css("dist"),
+    copiarHTML,
+    copiarJS,
+  ),
+);
+
+exports.css = css("build");
 exports.dev = dev;
-exports.imagenes = imagenes;
-exports.versionWebp = versionWebp;
-exports.versionAvif = versionAvif;
-exports.build = build;
-exports.default = series(imagenes, versionWebp, versionAvif, css, dev);
+exports.build = buildTask;
+exports.default = devTask;
