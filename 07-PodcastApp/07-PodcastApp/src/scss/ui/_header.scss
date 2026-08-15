@@ -1,0 +1,36 @@
+@use "../base/mixins" as m;
+@use "../base/variables" as v;
+
+.site-header {
+  padding: 5rem 0;
+  @include m.bgImage("../img/header.jpg", v.$secundarioOpacity);
+
+  .logo {
+    max-width: 20rem;
+    margin: 0 auto;
+
+    @include m.tablet {
+      margin: 0;
+    }
+  }
+
+  .contenido-header {
+    margin-top: 10rem;
+    @include m.tablet {
+        margin-top: 8.6rem;
+    }
+
+    h1 {
+      color: v.$blanco;
+      font-size: 4.5rem;
+      @include m.tablet {
+        font-size: 6rem;
+        max-width: 50%;
+      }
+
+      @include m.desktop {
+        max-width: 40%;
+      }
+    }
+  }
+}
